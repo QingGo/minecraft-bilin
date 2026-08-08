@@ -16,3 +16,8 @@ output/
 
 # 测试启动时游戏日志（log4j 写工作目录）
 logs/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
