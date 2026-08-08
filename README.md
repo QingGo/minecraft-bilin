@@ -13,6 +13,8 @@
 
 1. **下载**：从 [Releases](https://github.com/QingGo/minecraft-bilin/releases) 页面下载最新版 `minecraft-bilin-v0.1.0.zip`（不要解压，直接使用 zip）。
 2. **放入资源包文件夹**：打开文件资源管理器，在地址栏输入 `%APPDATA%\.minecraft\resourcepacks` 回车，把下载的 zip 文件**原样**放进去（不删除文件夹里的其他文件）。
+
+   > 提示：如果提示路径不存在，说明你还没用官方启动器玩过这个版本——先启动一次游戏再关闭，文件夹会自动创建；或者手动新建一个名为 `resourcepacks` 的文件夹（注意拼写）。
 3. **启用资源包**：打开 Minecraft → 选项 → 资源包… → 在左侧列表找到 `minecraft-bilin` → 点击 ◀ 移到右侧 → 完成。
 4. **切换双语语言**：选项 → 语言… → 在列表中选择 **English+中文** → 完成。
 
