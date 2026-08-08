@@ -1,6 +1,6 @@
 # Minecraft 双语 Mod 验证策略（VERIFY.md）
 
-> 目标：与 stardew-bilin 同等可信度——单测全覆盖 + verify 脚本 + CI 强制
+> 目标：与 stardew-biling-mod 同等可信度——单测全覆盖 + verify 脚本 + CI 强制
 
 ## 1. 单元测试（pytest）
 

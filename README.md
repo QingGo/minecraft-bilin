@@ -79,7 +79,3 @@ output/         生成的资源包（git 忽略，由 CI 构建）
 - 个别由游戏代码硬编码的文本不走翻译文件，无法覆盖
 - 服务器（插件）直接下发的已翻译文本无法再处理
 - 默认中文字形为像素风 Unifont，如需更美观的字体可自行给资源包添加字体文件
-
-## 致谢
-
-本项目的工程模式借鉴自 [stardew-bilin](https://github.com/anomalyco/stardew-bilin)（星露谷双语 mod），感谢原作者。

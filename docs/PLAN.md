@@ -8,11 +8,11 @@
 
 ### 1.1 为什么做
 
-复刻 stardew-bilin 的成功模式到 Minecraft：玩家在游戏内同时看到「英文原文 / 中文翻译」，在游玩中学习语言，且**零代码修改**（纯资源包，无 Fabric/Forge 依赖）。
+复刻 stardew-biling-mod 的成功模式到 Minecraft：玩家在游戏内同时看到「英文原文 / 中文翻译」，在游玩中学习语言，且**零代码修改**（纯资源包，无 Fabric/Forge 依赖）。
 
 ### 1.2 架构哲学对照
 
-| 维度 | stardew-bilin | minecraft-bilin |
+| 维度 | stardew-biling-mod | minecraft-bilin |
 |---|---|---|
 | 修改方式 | Content Patcher `EditData` 资产补丁 | 纯资源包：自定义语言文件 `lang/*.json` |
 | 数据来源 | AssetExporter mod 导出 XNB 资产 | 官方 client.jar 解包（Mojang API 下载） |

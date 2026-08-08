@@ -1,7 +1,7 @@
 # Minecraft 双语 Mod 架构设计（tech-doc.md）
 
 > 项目：`minecraft-bilin`
-> 架构基线：复用 stardew-bilin 已验证的「Python builder + pytest + CI」工程模式
+> 架构基线：复用 stardew-biling-mod 已验证的「Python builder + pytest + CI」工程模式
 
 ## 1. 目录结构
 
