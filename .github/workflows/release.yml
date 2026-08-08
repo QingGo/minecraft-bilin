@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: uv sync
+      - name: fetch latest official data
+        run: uv run python src/fetch_jar.py
+      - name: build
+        run: uv run python src/build_pack.py --minify
+      - name: verify
+        run: uv run python src/verify.py --pack
+      - name: package zip
+        working-directory: output
+        run: zip -r ../minecraft-bilin-${{ github.ref_name }}.zip pack.mcmeta assets
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: minecraft-bilin-${{ github.ref_name }}.zip

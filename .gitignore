@@ -10,3 +10,6 @@ build/
 # 下载的 client.jar
 client.jar
 *.tmp
+
+# 生成的资源包
+output/
