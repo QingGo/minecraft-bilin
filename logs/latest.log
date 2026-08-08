@@ -1,0 +1,131 @@
+[11:20:51] [Datafixer Bootstrap #0/INFO]: 295 Datafixer optimizations took 1203 milliseconds
+[11:21:02] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[11:21:03] [Render thread/INFO]: Setting user: bilin_test
+[11:21:03] [Render thread/INFO]: Backend library: LWJGL version 3.4.1+2
+[11:21:04] [Render thread/INFO]: Using graphics backend OpenGL, using drivers: 3.3.0 NVIDIA 581.57
+[11:21:04] [Render thread/INFO]: Using graphics device: NVIDIA GeForce GTX 1070/PCIe/SSE2 (NVIDIA Corporation)
+[11:21:04] [Render thread/INFO]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[11:21:04] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:173)
+	at net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:438)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:123)
+	... 5 more
+[11:21:05] [Render thread/INFO]: Reloading ResourceManager: vanilla, file/minecraft-bilin
+[11:21:05] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[11:21:05] [Download-2/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:528)
+	at com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:187)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:21:06] [Worker-Main-4/INFO]: Found unifont_pua-17.0.01.hex, loading
+[11:21:06] [Worker-Main-2/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[11:21:06] [Worker-Main-7/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[11:21:09] [Render thread/INFO]: OpenAL initialized on device OpenAL Soft on VoiceMeeter Input (VB-Audio VoiceMeeter VAIO)
+[11:21:09] [Render thread/INFO]: Sound engine started
+[11:21:09] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[11:21:09] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[11:21:10] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[11:21:10] [Download-2/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:528)
+	at com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:308)
+	at com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:24:20] [Render thread/INFO]: Loaded 1585 recipes
+[11:24:20] [Render thread/INFO]: Loaded 1688 advancements
+[11:24:22] [Server thread/INFO]: Starting integrated minecraft server version 26.2
+[11:24:22] [Server thread/INFO]: Generating keypair
+[11:24:24] [Server thread/INFO]: Selecting global world spawn...
+[11:24:27] [Server thread/INFO]: Loading 0 persistent chunks...
+[11:24:27] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:overworld
+[11:24:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:the_nether
+[11:24:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:the_end
+[11:24:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:24:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:24:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:24:27] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[11:24:28] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:28] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:29] [Server thread/INFO]: Preparing spawn area: 16% / 准备生成区域中：16%
+[11:24:29] [Server thread/INFO]: Preparing spawn area: 30% / 准备生成区域中：30%
+[11:24:30] [Server thread/INFO]: Preparing spawn area: 30% / 准备生成区域中：30%
+[11:24:30] [Server thread/INFO]: Preparing spawn area: 30% / 准备生成区域中：30%
+[11:24:31] [Server thread/INFO]: Preparing spawn area: 58% / 准备生成区域中：58%
+[11:24:31] [Server thread/INFO]: Preparing spawn area: 58% / 准备生成区域中：58%
+[11:24:32] [Server thread/INFO]: Time elapsed: 7812 ms
+[11:24:32] [Server thread/INFO]: bilin_test[local:E:fe8bc338] logged in with entity id 1 at (36.5, 64.0, -54.5)
+[11:24:32] [Server thread/INFO]: bilin_test joined the game / bilin_test加入了游戏
+[11:24:32] [Server thread/INFO]: Changing view distance to 8, from 10
+[11:24:32] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[11:24:33] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[11:24:33] [Render thread/INFO]: Loaded 2 advancements
+[11:24:33] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[11:24:33] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11:24:33] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[11:24:33] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11:24:35] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[11:24:35] [Download-3/ERROR]: Failed to retrieve profile key pair
+MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/certificates, error=null, errorMessage=null, details=null]]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at com.mojang.authlib.minecraft.client.MinecraftClient.post(MinecraftClient.java:89)
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.getKeyPair(YggdrasilUserApiService.java:62)
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.fetchProfileKeyPair(AccountProfileKeyPairManager.java:128)
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.lambda$readOrFetchProfileKeyPair$0(AccountProfileKeyPairManager.java:77)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:24:36] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[11:24:38] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[11:24:43] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[11:24:55] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[11:25:06] [Render thread/INFO]: Loaded 5 advancements
+[11:25:28] [Render thread/INFO]: Loaded 7 advancements
+[11:25:29] [Render thread/INFO]: Loaded 10 advancements
+[11:25:40] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 512 reached during a single frame. New capacity will be 1024.
+[11:25:52] [Render thread/INFO]: [System] [CHAT] Saved screenshot as 2026-08-08_11.25.52.png / 已将截图保存为2026-08-08_11.25.52.png
+[11:25:55] [Render thread/INFO]: Loaded 12 advancements
+[11:26:15] [Render thread/INFO]: Loaded 15 advancements
+[11:26:19] [Server thread/INFO]: Saving and pausing game...
+[11:26:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:overworld
+[11:26:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:the_nether
+[11:26:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World / 新的世界]'/minecraft:the_end
+[11:26:21] [Render thread/INFO]: [System] [CHAT] Saved screenshot as 2026-08-08_11.26.21.png / 已将截图保存为2026-08-08_11.26.21.png
