@@ -1,0 +1,10 @@
+[project]
+name = "minecraft-bilin"
+version = "0.1.0"
+description = "Minecraft bilingual resource pack builder (English / 中文)"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
