@@ -47,7 +47,7 @@
 | 0.1 | 通过 Mojang API（piston-meta）获取 26.2 版本清单与 client.jar URL | ✅ |
 | 0.2 | 获取 en_us / zh_cn 语言文件，确认结构（26.2 起语言经 assetIndex CDN 分发，en_us 在 jar 内）| ✅ |
 | 0.3 | 统计占位符分布（`%s` / `%1$s` / `%d` / `%%` 各占多少 key）：8123 keys，1038 含占位符，全部 `%s` 类，不平衡 0 | ✅ |
-| 0.4 | 确认 26.2 的 pack_format / min_format / max_format 数值（默认 42，可 --min-format 覆盖）| ⚠️ 待版本数据确认 |
+| 0.4 | 确认 26.2 的 pack 格式：游戏内实测 + 反编译 client.jar → 格式 88，范围含旧格式须四字段齐备 | ✅ |
 | 0.5 | 产出 `_export/manifest.json`（mcVersion / downloadedAt / sha1）| ✅ |
 
 ### Phase 1：MVP（en:zh 资源包）
@@ -57,7 +57,7 @@
 | 1.1 | `placeholder.py`：`%s`/`%1$s`/`%d`/`%%` 解析、计数、显式索引重写、平衡检查 | ✅ |
 | 1.2 | `bilingualizer.py`：EN/ZH → 双语值（短文本 `EN / 中文`、长文本 `EN\n中文`，分隔符自动避让冲突）| ✅ |
 | 1.3 | `build_pack.py`：生成 pack.mcmeta（注册自定义语言 `en_zh`）+ `lang/en_zh.json`（8121/8123 keys 双语化）| ✅ |
-| 1.4 | 手动验证：游戏内语言菜单出现「English+中文」，UI/物品/聊天双语显示 | 待办（需游戏内）|
+| 1.4 | 手动验证：游戏内实测通过——暂停菜单/聊天/世界名双语显示，含占位符消息两侧格式化正常，零崩溃 | ✅ |
 
 ### Phase 2：工程加固
 

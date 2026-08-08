@@ -38,8 +38,10 @@ def pack(tmp_path):
 class TestMcmeta:
     def test_structure(self, pack, tmp_path):
         mcmeta = json.loads((tmp_path / "pack.mcmeta").read_text(encoding="utf-8"))
-        assert mcmeta["pack"]["min_format"] == 42
-        assert mcmeta["pack"]["max_format"] == 42
+        assert mcmeta["pack"]["supported_formats"] == [17, 88]
+        assert mcmeta["pack"]["pack_format"] == 88
+        assert mcmeta["pack"]["min_format"] == 17
+        assert mcmeta["pack"]["max_format"] == 88
         lang = mcmeta["language"]["en_zh"]
         assert lang["name"] == "English+中文"
         assert lang["bidirectional"] is False
@@ -47,8 +49,9 @@ class TestMcmeta:
     def test_custom_formats(self, tmp_path):
         build_pack(EN, ZH, out_dir=tmp_path, min_format=50, max_format=60)
         mcmeta = json.loads((tmp_path / "pack.mcmeta").read_text(encoding="utf-8"))
+        assert mcmeta["pack"]["supported_formats"] == [50, 60]
+        assert mcmeta["pack"]["pack_format"] == 60
         assert mcmeta["pack"]["min_format"] == 50
-        assert mcmeta["pack"]["max_format"] == 60
 
 
 class TestLangFile:

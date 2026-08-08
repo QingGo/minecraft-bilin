@@ -123,10 +123,15 @@ def verify_pack(pair: str, reporter: Reporter) -> None:
         reporter.fail("pack.mcmeta 未注册语言 %s" % pair)
     else:
         reporter.ok("pack.mcmeta 注册语言 %s" % pair)
-    if not mcmeta.get("pack", {}).get("min_format"):
-        reporter.fail("pack.mcmeta 缺少 pack.min_format")
-    if not mcmeta.get("pack", {}).get("max_format"):
-        reporter.fail("pack.mcmeta 缺少 pack.max_format")
+    pack = mcmeta.get("pack", {})
+    if not isinstance(pack.get("min_format"), int) or not isinstance(pack.get("max_format"), int):
+        reporter.fail("pack.mcmeta 缺少 pack.min_format / pack.max_format")
+    if not isinstance(pack.get("pack_format"), int):
+        reporter.fail("pack.mcmeta 缺少 pack.pack_format")
+    if not isinstance(pack.get("supported_formats"), list):
+        reporter.fail("pack.mcmeta 缺少 pack.supported_formats（[min, max]）")
+    if pack.get("max_format") not in (pack.get("pack_format"), None):
+        reporter.fail("pack.pack_format 与 pack.max_format 不一致")
 
     # 1/8. 占位符平衡 + 分隔符一致性
     for key, value in lang.items():
@@ -167,8 +172,8 @@ def verify_pack(pair: str, reporter: Reporter) -> None:
         en, zh = build_pack._load_export(pair)
         rebuilt = build_pack.build_pack(
             en, zh, pair=pair,
-            min_format=mcmeta["pack"]["min_format"],
-            max_format=mcmeta["pack"]["max_format"],
+            min_format=mcmeta["pack"]["supported_formats"][0],
+            max_format=mcmeta["pack"]["supported_formats"][1],
             minify=True,
             out_dir=Path(tempfile.mkdtemp(prefix="bilin-verify-")),
         )

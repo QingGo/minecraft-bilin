@@ -54,10 +54,14 @@
 - 玩家在 设置 → 语言 选择后，所有翻译键从该语言文件读取
 - 未覆盖的 key 回退到低优先级 pack（默认资源包 = en_us）
 
-### 2.2 pack_format 版本体系
+### 2.2 pack 格式版本体系（26.2 游戏内实测 + client.jar 反编译确认）
 
-- **1.21.9+ 起**：pack.mcmeta 改用 `min_format` / `max_format` 声明版本范围（旧 `pack_format` 仅向后兼容 <65 的旧格式时保留）
-- 26.2 属于新体系，Phase 0.4 需从 version.json 确认具体数值
+- **26.2 自身资源包格式 = 88.0**（`SharedConstants.RESOURCE_PACK_FORMAT_MAJOR = 88`）；`lastPreMinorVersion = 64`（"17 到 64" 仅为旧格式区间）
+- `pack.mcmeta` 字段规则（反编译 `PackFormat.validate` 推导）：
+  - 声明范围含旧格式（`min_format <= 64`）时：必须同时提供 `min_format` / `max_format` / `supported_formats` / `pack_format` 四个字段
+  - `pack_format` 必须在声明范围内且 ≥ 15（本包取 `max_format`）
+  - 纯新格式（min > 64）时 `supported_formats` 反而被弃用报错
+- 正确写法（本仓库默认值）：`min_format: 17, max_format: 88, supported_formats: [17, 88], pack_format: 88`
 - 语言文件本身（`lang/*.json` JSON 键值对）格式自 1.13 起稳定
 
 ### 2.3 文本渲染路径

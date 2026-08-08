@@ -25,10 +25,13 @@ DEFAULT_PAIRS = {
     "en_zh": ("en_us", "zh_cn"),
 }
 
-# 新 pack 体系（1.21.9+）：min_format / max_format。
-# 26.2 具体数值待 Phase 0.4 从 version.json 确认，可用 --min-format/--max-format 覆盖。
-DEFAULT_MIN_FORMAT = 42
-DEFAULT_MAX_FORMAT = 42
+# pack 格式（26.2 实测，反编译 client.jar 确认）：
+# - 游戏自身格式 RESOURCE_PACK_FORMAT_MAJOR = 88（见 SharedConstants）
+# - 声明范围含旧格式（min <= 64）时须同时提供 supported_formats + pack_format
+# - pack_format 必须在声明范围内且 >= 15
+# 纯语言包对版本不敏感，声明 17-88 最大化兼容；可用 --min-format/--max-format 覆盖。
+DEFAULT_MIN_FORMAT = 17
+DEFAULT_MAX_FORMAT = 88
 
 LANG_DIR_NAME = "lang"
 
@@ -60,8 +63,11 @@ def build_pack(
 
     mcmeta = {
         "pack": {
+            # 26.2 实测（反编译 PackFormat.validate）：范围含旧格式时四个字段都必须提供
             "min_format": min_format,
             "max_format": max_format,
+            "pack_format": max_format,
+            "supported_formats": [min_format, max_format],
             "description": pack_description,
         },
         "language": {
