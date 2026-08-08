@@ -9,6 +9,12 @@
 世界名：      New World / 新的世界
 ```
 
+## 效果预览
+
+![开始界面](images/开始界面.png)
+
+![背包界面](images/背包.png)
+
 ## 玩家使用方法（不用懂任何技术）
 
 1. **下载**：从 [Releases](https://github.com/QingGo/minecraft-bilin/releases) 页面下载最新版 `minecraft-bilin-v0.1.0.zip`（不要解压，直接使用 zip）。
